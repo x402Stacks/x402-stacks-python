@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "x402-stacks"
+version = "2.0.0"
+description = "Python SDK for x402 payment protocol on Stacks blockchain"
+requires-python = ">=3.10"
+license = "MIT"
+readme = "README.md"
+dependencies = [
+    "pydantic>=2.0",
+    "coincurve>=18.0",
+]
+
+[project.optional-dependencies]
+httpx = ["httpx>=0.24"]
+requests = ["requests>=2.28"]
+fastapi = ["fastapi>=0.100", "starlette>=0.27"]
+flask = ["flask>=2.3"]
+all = [
+    "httpx>=0.24",
+    "requests>=2.28",
+    "fastapi>=0.100",
+    "starlette>=0.27",
+    "flask>=2.3",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "respx>=0.20",
+    "responses>=0.23",
+    "httpx>=0.24",
+    "requests>=2.28",
+    "fastapi>=0.100",
+    "flask>=2.3",
+    "uvicorn>=0.20",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/x402_stacks"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
